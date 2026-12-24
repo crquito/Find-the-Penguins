@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find the Penguins!</title>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hideouts = document.querySelectorAll('.hideout');
+            const penguinImages = [
+                'images/penguin_1.png',
+                'images/penguin_2.png',
+                'images/penguin_3.png',
+                'images/penguin_4.png',
+                'images/penguin_5.png',
+                'images/penguin_6.png',
+                'images/penguin_7.png',
+                'images/penguin_8.png'
+            ];
+            const yetiIndex = Math.floor(Math.random() * hideouts.length);
+
+            hideouts.forEach((hideout, index) => {
+                hideout.addEventListener('click', () => {
+                    if (hideout.classList.contains('revealed')) return;
+
+                    hideout.classList.add('revealed');
+                    hideout.innerHTML = index === yetiIndex 
+                        ? '<img src="images/yeti.png" alt="Yeti" class="result">'
+                        : `<img src="${penguinImages[Math.floor(Math.random() * penguinImages.length)]}" alt="Penguin" class="result">`;
+                });
+            });
+        });
+    </script>
+</head>
+<body style="background-color: skyblue;">
+    <img src="images/penguin_title.png" alt="Penguin Title" class="title-image">
+    <div id="game-container">
+        <div class="hideout" id="hideout1">
+            <img src="images/mound_3.png" alt="Mound" class="mound">
+            <img src="images/mound_3_hover.png" alt="Question Mark" class="question-mark">
+        </div>
+        <div class="hideout" id="hideout2">
+            <img src="images/mound_3.png" alt="Mound" class="mound">
+            <img src="images/mound_3_hover.png" alt="Question Mark" class="question-mark">
+        </div>
+        <div class="hideout" id="hideout3">
+            <img src="images/mound_4.png" alt="Mound" class="mound">
+            <img src="images/mound_4_hover.png" alt="Question Mark" class="question-mark">
+        </div>
+        <div class="hideout" id="hideout4">
+            <img src="images/mound_4.png" alt="Mound" class="mound">
+            <img src="images/mound_4_hover.png" alt="Question Mark" class="question-mark">
+        </div>
+        <div class="hideout" id="hideout5">
+            <img src="images/mound_5.png" alt="Mound" class="mound">
+            <img src="images/mound_5_hover.png" alt="Question Mark" class="question-mark">
+        </div>
+        <div class="hideout" id="hideout6">
+            <img src="images/mound_5.png" alt="Mound" class="mound">
+            <img src="images/mound_5_hover.png" alt="Question Mark" class="question-mark">
+        </div>
+        <div class="hideout" id="hideout7">
+            <img src="images/mound_6.png" alt="Mound" class="mound">
+            <img src="images/mound_6_hover.png" alt="Question Mark" class="question-mark">
+        </div>
+        <div class="hideout" id="hideout8">
+            <img src="images/mound_8.png" alt="Mound" class="mound">
+            <img src="images/mound_8_hover.png" alt="Question Mark" class="question-mark">
+        </div>
+        <div class="hideout" id="hideout9">
+            <img src="images/mound_9.png" alt="Mound" class="mound">
+            <img src="images/mound_9_hover.png" alt="Question Mark" class="question-mark">
+        </div>
+    </div>
+</body>
+</html>
+
